@@ -1,0 +1,132 @@
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '50vw' }"></p-confirmDialog>
+
+<div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Gestión de Profesores</h2>
+        <button pButton pRipple label="Nuevo Profesor" (click)="openDialog()" icon="pi pi-plus"
+            class="p-button-success"></button>
+    </div>
+
+    <p-table #dt2 [value]="profesores" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[5, 10, 20]"
+        [reorderableColumns]="profesores.length" [globalFilterFields]="['name', 'email']" responsiveLayout="scroll">
+        <ng-template #caption>
+            <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                    <input pInputText type="text" (input)="dt2.filterGlobal($any($event.target).value, 'contains')"
+                        placeholder="Buscar..." />
+                    <i class="pi pi-search px-2"></i>
+                </p-iconfield>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th pSortableColumn="identification" style="width: 40%">
+                    Identificaction <p-sortIcon field="identification"></p-sortIcon>
+                </th>
+                <th pSortableColumn="name" style="width: 40%">
+                    Nombre <p-sortIcon field="name"></p-sortIcon>
+                </th>
+                <th pSortableColumn="email" style="width: 40%">
+                    Email <p-sortIcon field="email"></p-sortIcon>
+                </th>
+                <th style="width: 20%">Acciones</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-student>
+            <tr>
+                <td>{{ student.identification }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+                <td>
+                    <div class="d-flex">
+                        <p-button icon="pi pi-pencil" (click)="edit(student)" class="px-1" [rounded]="true"
+                            severity="success" />
+                        <p-button icon="pi pi-trash" (click)="delete(student.id)" [rounded]="true" severity="danger" />
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="empty">
+            <tr>
+                <td colspan="3" class="text-center">No se encontraron estudiantes.</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<p-dialog [(visible)]="showDialog" [style]="{ width: '800px' }" header="{{ titleDialog }}" [modal]="true"
+    styleClass="p-fluid">
+    <form [formGroup]="myForm">
+        <div class="mb-3 gap-5 d-flex mt-5">
+            <div class="flex-fill">
+                <p-floatlabel>
+                    <input pInputText id="identification" autocomplete="off" class="form-control w-100"
+                        formControlName="identification" required="true" />
+                    <label for="identification">Identificación</label>
+                </p-floatlabel>
+                @if (myForm.get('identification')?.touched &&
+                myForm.get('identification')?.invalid) {
+                <div class="text-danger small" style="font-size: 0.5rem">
+                    Este campo es obligatorio
+                </div>
+                }
+            </div>
+
+            <div class="flex-fill">
+                <p-floatlabel>
+                    <input pInputText id="name" autocomplete="off" required="true" class="form-control w-100"
+                        formControlName="name" />
+                    <label for="name">Nombre</label>
+                </p-floatlabel>
+                @if (myForm.get('name')?.touched && myForm.get('name')?.invalid) {
+                <div class="text-danger small" style="font-size: 0.5rem">
+                    Este campo es obligatorio
+                </div>
+                }
+            </div>
+        </div>
+
+        <div class="mb-3 gap-5 d-flex mt-5">
+            <div class="flex-fill">
+                <p-floatlabel>
+                    <input pInputText id="email" autocomplete="off" class="form-control w-100" formControlName="email"
+                        required="true" />
+                    <label for="email">Email</label>
+                </p-floatlabel>
+                @if (myForm.get('email')?.touched && myForm.get('email')?.invalid) {
+                <div class="text-danger small" style="font-size: 0.5rem">
+                    Este campo es obligatorio
+                </div>
+                }
+            </div>
+
+            @if (!this.isEdit) {
+                <div class="flex-fill">
+                    <p-floatlabel>
+                        <input pInputText id="v" autocomplete="off" required="true" class="form-control w-100"
+                            formControlName="password" />
+                        <label for="password">Password</label>
+                    </p-floatlabel>
+                    @if (myForm.get('password')?.touched && myForm.get('password')?.invalid)
+                    {
+                    <div class="text-danger small" style="font-size: 0.5rem">
+                        Este campo es obligatorio
+                    </div>
+                    }
+                </div>
+            }
+           
+        </div>
+    
+    </form>
+
+    <ng-template pTemplate="footer">
+        <button type="button" class="btn btn-danger" (click)="hideDialog()">
+            Cancelar
+        </button>
+        <button type="submit" class="p-button-success" (click)="save()">
+            Guardar
+        </button>
+    </ng-template>
+</p-dialog>

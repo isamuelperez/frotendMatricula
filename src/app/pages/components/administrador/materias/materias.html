@@ -1,0 +1,51 @@
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '50vw' }"></p-confirmDialog>
+
+<div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Gestión de Materias</h2>
+    </div>
+
+    <p-table #dt2 [value]="materias" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[5, 10, 20]"
+        [reorderableColumns]="materias.length" [globalFilterFields]="['id','name', 'code']" responsiveLayout="scroll">
+        <ng-template #caption>
+            <div class="flex">
+                <p-iconfield iconPosition="left" class="ml-auto">
+                    <input pInputText type="text" (input)="dt2.filterGlobal($any($event.target).value, 'contains')"
+                        placeholder="Buscar..." />
+                    <i class="pi pi-search px-2"></i>
+                </p-iconfield>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th pSortableColumn="id" style="width: 10%">
+                    ID <p-sortIcon field="id"></p-sortIcon>
+                </th>
+                <th pSortableColumn="name" style="width: 40%">
+                    Nombre <p-sortIcon field="name"></p-sortIcon>
+                </th>
+                <th pSortableColumn="code" style="width: 40%">
+                    Código <p-sortIcon field="code"></p-sortIcon>
+                </th>
+                <th pSortableColumn="credits" style="width: 40%">
+                    Créditos <p-sortIcon field="credits"></p-sortIcon>
+                </th>
+         
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-materia>
+            <tr>
+                <td>{{ materia.id }}</td>
+                <td>{{ materia.name }}</td>
+                <td>{{ materia.code }}</td>
+                <td>{{ materia.credits }}</td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="empty">
+            <tr>
+                <td colspan="3" class="text-center">No se encontraron estudiantes.</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
